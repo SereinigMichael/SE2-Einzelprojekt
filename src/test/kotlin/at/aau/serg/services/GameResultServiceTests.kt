@@ -71,5 +71,19 @@ class GameResultServiceTests {
         assertEquals(gameResult2, res[1])
         assertEquals(2, res[1].id)
     }
+    @Test
+    fun test_deleteGameResult_existingAndNonExisting() {
+        val gameResult = GameResult(1, "player1", 17, 15.3)
+        service.addGameResult(gameResult)
+
+        // 1. Löschen eines existierenden Eintrags
+        val deleted = service.deleteGameResult(1)
+        kotlin.test.assertTrue(deleted)
+        assertEquals(0, service.getGameResults().size)
+
+        // 2. Löschen eines NICHT existierenden Eintrags (für 100% Coverage)
+        val deletedAgain = service.deleteGameResult(999)
+        kotlin.test.assertFalse(deletedAgain)
+    }
 
 }
